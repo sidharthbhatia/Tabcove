@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabcove</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <div class="topline"><span>TABCOVE / YOUR BROWSER, CONSIDERED.</span><span>LOCAL BY DESIGN</span></div>
+  <main>
+    <header class="heading">
+      <div class="brand"><img class="brand-icon" src="icons/icon-128.png" alt="" width="72" height="72"><div><p class="eyebrow">A LITTLE LESS CLUTTER</p><h1>Tabcove</h1>
+        <p class="intro">Keep what matters. Make room for what’s next.</p></div></div>
+      <div class="scope"><span class="scope-dot"></span> This Edge profile only<br><small>Normal windows · InPrivate excluded</small></div>
+    </header>
+    <nav class="views" aria-label="Library views">
+      <button id="view-open" class="view active" aria-pressed="true">Open tabs <span id="open-count">0</span></button>
+      <button id="view-saved" class="view" aria-pressed="false">Saved links <span id="saved-count">0</span></button>
+      <button id="view-topics" class="view" aria-pressed="false">Revisit Topics <span id="topics-count">0</span></button>
+      <div class="view-tools">
+        <button id="manage-categories" class="quiet">Manage categories</button>
+        <button id="add-topic" class="quiet" hidden>Add topic</button>
+        <button id="export" class="quiet" hidden>Export backup</button>
+        <button id="import" class="quiet" hidden>Import backup</button>
+        <button id="enable" class="quiet">Enable screenshots</button>
+      </div>
+    </nav>
+    <p id="permission-help" class="permission-help">Optional screenshot access lets this extension capture visible pages on all sites. Images stay on this device. Saving links works without it.</p>
+    <p id="topics-help" class="permission-help" hidden>A text-only list of things to explore later. No page URLs or screenshots are saved with topics.</p>
+    <div class="filters">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a title or URL…" aria-label="Search tabs and links"></label>
+      <select id="window-filter" aria-label="Filter by window"><option value="">All windows</option></select>
+      <select id="category-filter" aria-label="Filter saved links by category" hidden><option value="">All categories</option></select>
+      <select id="sort" aria-label="Sort cards"></select>
+      <button id="capture-missing" class="quiet">Capture missing</button>
+    </div>
+    <div class="grid-heading"><label class="select-all"><input id="select-all" type="checkbox"> Select all results</label><span id="result-count">Loading your workspace…</span></div>
+    <section id="selection-bar" class="selection-bar" aria-label="Selection actions" hidden>
+      <strong id="selected-count">0 selected</strong>
+      <button id="clear" class="quiet">Clear</button>
+      <div class="selection-actions">
+        <select id="save-category" aria-label="Category for selected links"></select>
+        <button id="save">Save</button><button id="save-close">Save &amp; close</button>
+        <button id="save-topics" title="Save page titles only; keep tabs open">Save topics</button>
+        <button id="close" class="danger">Close</button><button id="refresh">Refresh screenshots</button>
+        <button id="open" class="primary" hidden>Open links</button><button id="delete" class="danger" hidden>Delete</button>
+        <button id="delete-topics" class="danger" hidden>Delete topics</button>
+      </div>
+    </section>
+    <section id="operation" class="operation" aria-live="polite" hidden></section>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="grid" class="grid" aria-label="Tab cards"></section>
+    <div id="saved-groups" class="saved-groups" hidden></div>
+    <ul id="topic-list" class="topic-list" aria-label="Revisit Topics" hidden></ul>
+    <section id="empty" class="empty" hidden><span class="empty-mark" aria-hidden="true">◇</span><h2 id="empty-title">Room to breathe.</h2><p id="empty-text"></p></section>
+    <footer><span>Nothing uploaded. Nothing shared. Just your workspace.</span><span>TABCOVE / 01</span></footer>
+  </main>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form method="dialog" id="dialog-form">
+      <p class="eyebrow">TABCOVE</p><h2 id="dialog-title"></h2><p id="dialog-description"></p>
+      <div id="dialog-content"></div>
+      <div class="dialog-actions"><button id="cancel-dialog" type="button" value="cancel">Cancel</button><button id="confirm" value="confirm" class="primary">Confirm</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
