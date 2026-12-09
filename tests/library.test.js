@@ -14,7 +14,7 @@ const record = (overrides = {}) => ({
   firstSavedAt: EARLY, lastSavedAt: MIDDLE, screenshot: null, ...overrides,
 });
 const backup = (records = [record()], overrides = {}) =>
-  ({ format: "edge-tab-manager", version: 1, exportedAt: LATE, records, ...overrides });
+  ({ format: "edge-tab-manager", version: 1, exportedAt: LATE, records, ...overrides }); // old format, must still import
 
 // A transactional, queued test double: writes become visible only on completion.
 // It deliberately fails after a staged put to exercise rollback, not just validation.
@@ -490,7 +490,7 @@ test("export budget exactly includes envelope, UTF-8, JSON escaping, images and 
     record({ id: "second", url: "https://example.com/中文?q=😀" }),
   ]];
   for (const values of collections) {
-    const text = JSON.stringify(backup(values), null, 2);
+    const text = JSON.stringify(backup(values, { format: "tabcove" }), null, 2);
     const expected = Buffer.byteLength(text, "utf8");
     assert.equal(assertBackupBudget(values), expected);
     assert.equal(assertBackupBudget(values, expected), expected);
@@ -725,4 +725,10 @@ test("browser decoder rejection is explicit and leaves an existing library uncha
     if (descriptor) Object.defineProperty(globalThis, "createImageBitmap", descriptor);
     else delete globalThis.createImageBitmap;
   }
+});
+
+test("old edge-tab-manager backups import and are normalised to the tabcove format", () => {
+  assert.equal(validateBackup(backup()).format, "tabcove");
+  assert.equal(validateBackup(backup([record()], { format: "tabcove" })).format, "tabcove");
+  assert.throws(() => validateBackup(backup([record()], { format: "other" })), /Backup format/);
 });
