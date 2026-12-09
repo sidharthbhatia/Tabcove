@@ -1,7 +1,7 @@
 import { mkdir, cp, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const output = path.resolve("dist", "Edge-Tab-Manager");
+const output = path.resolve("dist", "Tabcove");
 await mkdir(output, { recursive: true });
 for (const file of ["manifest.json", "background.js", "dashboard.html", "dashboard.css", "dashboard.js", "lib", "icons", "README.md"]) {
   await cp(path.resolve(file), path.join(output, file), { recursive: true });

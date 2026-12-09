@@ -15,7 +15,7 @@ or InPrivate. The dashboard uses genuine screenshot previews, not remote images.
 1. Run `npm ci --ignore-scripts && npm run package` in this folder.
 2. Open `edge://extensions` in the profile you want to manage.
 3. Turn on **Developer mode**.
-4. Choose **Load unpacked**, then select the generated `dist/Edge-Tab-Manager`
+4. Choose **Load unpacked**, then select the generated `dist/Tabcove`
    folder (or this folder directly for development).
 5. Open Edge's Extensions menu, pin **Tabcove** if desired, and click
    its toolbar icon. It opens the dashboard or focuses the existing dashboard.
@@ -198,7 +198,7 @@ The grouped-library screenshot is `test-results\saved-category-groups.png`.
 Managed-policy behavior and browser unsaved-form prompts require environment-
 specific manual checks; do not infer their support from the fixture tests.
 
-`npm run package` copies runtime files into `dist\Edge-Tab-Manager`. After
+`npm run package` copies runtime files into `dist\Tabcove`. After
 changing source, repackage and click **Reload** on the extension at
 `edge://extensions`. Keep using the same installed folder to preserve its ID
 and profile-local data; export a backup before moving or reinstalling.

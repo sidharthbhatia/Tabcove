@@ -1,4 +1,4 @@
-# Edge Tab Manager - Product Requirements Document
+# Tabcove - Product Requirements Document
 
 Date: 2026-10-12
 Status: Implementation authorized and delivered; user-confirmed scope.

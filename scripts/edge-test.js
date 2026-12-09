@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 const root = process.cwd();
 const resultsDir = path.join(root, "test-results");
 await mkdir(resultsDir, { recursive: true });
-const runDir = await import("node:fs/promises").then((fs) => fs.mkdtemp(path.join(os.tmpdir(), "edge-tab-manager-test-")));
+const runDir = await import("node:fs/promises").then((fs) => fs.mkdtemp(path.join(os.tmpdir(), "tabcove-test-")));
 const extension = path.join(runDir, "extension");
 await mkdir(extension);
 for (const name of ["manifest.json", "background.js", "dashboard.html", "dashboard.css", "dashboard.js", "lib", "icons"]) {
@@ -20,7 +20,7 @@ manifest.host_permissions = ["<all_urls>"];
 await writeFile(path.join(extension, "manifest.json"), JSON.stringify(manifest));
 const server = createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "text/html" });
-  res.end(`<!doctype html><title>Fixture ${req.url}</title><body style="background:#eee8da;font-family:Georgia;padding:50px"><h1>Fixture ${req.url}</h1><p>Dedicated Edge Tab Manager test page.</p></body>`);
+  res.end(`<!doctype html><title>Fixture ${req.url}</title><body style="background:#eee8da;font-family:Georgia;padding:50px"><h1>Fixture ${req.url}</h1><p>Dedicated Tabcove test page.</p></body>`);
 });
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
